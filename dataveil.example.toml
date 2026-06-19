@@ -1,0 +1,42 @@
+# DataVeil proxy configuration.
+# Copy to `dataveil.toml` (or point $DATAVEIL_CONFIG at it). Secrets should come
+# from the environment in production, e.g.
+#   DATAVEIL_PROVIDERS__OPENAI__API_KEY=sk-...
+#   DATAVEIL_STORE__PEPPER=...            DATAVEIL_STORE__ENCRYPTION_KEY=...
+# (the `DATAVEIL_` prefix + `__` path separator overrides any value here).
+
+[server]
+bind = "127.0.0.1:8080"
+max_body_bytes = 26214400   # 25 MiB
+default_mode = "full"       # "full" | "agent" (per-request override: header x-dataveil-mode)
+rpm_per_tenant = 0          # requests / 60s window per tenant (0 = unlimited)
+
+# Provider endpoints are ALWAYS configured here (operator-controlled; override
+# for Azure/Vertex). API keys go here only in config auth mode; in store mode
+# they live in SQLite per tenant and `api_key` may be omitted.
+[providers.openai]
+base_url = "https://api.openai.com"
+api_key = "sk-REPLACE_ME"          # omit when [store].enabled = true
+
+[providers.anthropic]
+base_url = "https://api.anthropic.com"
+api_key = "sk-ant-REPLACE_ME"
+
+[providers.gemini]
+base_url = "https://generativelanguage.googleapis.com"
+api_key = "AIza-REPLACE_ME"
+
+# --- Auth mode A: config (single operator) --------------------------------
+# Accepted client keys, compared verbatim. Simplest; no database.
+[auth]
+client_keys = ["dv_live_REPLACE_ME"]
+
+# --- Auth mode B: SQLite multi-tenant store -------------------------------
+# Enable to manage tenants/keys via `dataveil-admin`. Client keys are stored as
+# HMAC(pepper, key); provider keys are AEAD-encrypted with `encryption_key`.
+# When enabled, the [auth] client_keys and provider api_key fields are ignored.
+# [store]
+# enabled = true
+# database_url = "sqlite://dataveil.db"
+# pepper = "CHANGE_ME_long_random_string"
+# encryption_key = "BASE64_OF_32_RANDOM_BYTES"   # e.g. `openssl rand -base64 32`

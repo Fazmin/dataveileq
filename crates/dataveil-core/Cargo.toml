@@ -1,0 +1,10 @@
+[package]
+name = "dataveil-core"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+description = "DataVeil anonymization engine: secret/PII detection, deterministic tokenization, and streaming de-anonymization."
+
+[dependencies]
+regex.workspace = true
+aho-corasick.workspace = true

@@ -1,0 +1,16 @@
+[package]
+name = "dataveil-cli"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+description = "Admin CLI for the DataVeil proxy: manage tenants, client keys, and provider keys."
+
+[[bin]]
+name = "dataveil-admin"
+path = "src/main.rs"
+
+[dependencies]
+dataveil-proxy = { path = "../dataveil-proxy" }
+clap = { version = "4", features = ["derive"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+anyhow = "1"

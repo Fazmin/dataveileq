@@ -1,0 +1,42 @@
+[package]
+name = "dataveil-proxy"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+description = "DataVeil anonymizing LLM proxy server (axum)."
+
+[lib]
+name = "dataveil_proxy"
+path = "src/lib.rs"
+
+[[bin]]
+name = "dataveil-proxy"
+path = "src/main.rs"
+
+[dependencies]
+dataveil-core = { path = "../dataveil-core" }
+dataveil-providers = { path = "../dataveil-providers" }
+
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal", "time"] }
+axum = "0.8"
+tower = "0.5"
+tower-http = { version = "0.6", features = ["trace", "timeout"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream", "json", "http2"] }
+eventsource-stream = "0.2"
+futures = "0.3"
+async-stream = "0.3"
+bytes = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+figment = { version = "0.10", features = ["toml", "env"] }
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "tls-rustls", "sqlite", "macros"] }
+moka = { version = "0.12", features = ["future"] }
+hmac = "0.12"
+sha2 = "0.10"
+chacha20poly1305 = "0.10"
+base64 = "0.22"
+getrandom = "0.2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+thiserror = "2"
+anyhow = "1"
